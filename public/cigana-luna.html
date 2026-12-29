@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cigana Luna — Consulta de Baralho Cigano Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              heading: ['Playfair Display', 'Georgia', 'serif'],
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+        background-color: #0d0616;
+      }
+      body {
+        background-color: #0d0616;
+        color: #ffffff;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        margin: 0;
+        overflow-x: hidden;
+      }
+      .mystic-bg {
+        background-color: #0d0616;
+        background-image:
+          radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212, 175, 55, 0.08), transparent 65%),
+          radial-gradient(ellipse 60% 40% at 50% 100%, rgba(98, 45, 148, 0.14), transparent 70%),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='%23d4af37' fill-opacity='0.075'%3E%3Ccircle cx='28' cy='42' r='1.1'/%3E%3Ccircle cx='186' cy='26' r='1.2'/%3E%3Ccircle cx='120' cy='94' r='0.9'/%3E%3Ccircle cx='66' cy='168' r='1.3'/%3E%3Ccircle cx='214' cy='198' r='1'/%3E%3Ccircle cx='144' cy='218' r='0.8'/%3E%3Ccircle cx='34' cy='212' r='1.1'/%3E%3Ccircle cx='98' cy='18' r='0.8'/%3E%3Ccircle cx='204' cy='112' r='1.2'/%3E%3Cpath d='M164 60l1.5 4.2 4.2 1.5-4.2 1.5-1.5 4.2-1.5-4.2-4.2-1.5 4.2-1.5z' fill-opacity='0.06'/%3E%3Cpath d='M50 110l1.1 3.1 3.1 1.1-3.1 1.1-1.1 3.1-1.1-3.1-3.1-1.1 3.1-1.1z' fill-opacity='0.055'/%3E%3Cpath d='M196 154a9 9 0 1 1-6.5-12.1 7.2 7.2 0 1 0 6.5 12.1z' fill-opacity='0.05'/%3E%3Cpath d='M78 62a6.5 6.5 0 1 1-4.7-8.7 5.2 5.2 0 1 0 4.7 8.7z' fill-opacity='0.045'/%3E%3C/g%3E%3C/svg%3E");
+        background-repeat: repeat;
+        background-size: auto, auto, 240px 240px;
+      }
+      @keyframes ctaPulse {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(235, 208, 112, 0.72), 0 8px 26px rgba(212, 175, 55, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+        28% {
+          transform: scale(1.035);
+          box-shadow: 0 0 0 10px rgba(235, 208, 112, 0.16), 0 12px 34px rgba(212, 175, 55, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+        }
+        50% {
+          transform: scale(1.01);
+          box-shadow: 0 0 0 16px rgba(235, 208, 112, 0), 0 10px 28px rgba(212, 175, 55, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+        70% {
+          transform: scale(1.04);
+          box-shadow: 0 0 0 6px rgba(235, 208, 112, 0.35), 0 14px 36px rgba(212, 175, 55, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(235, 208, 112, 0), 0 8px 26px rgba(212, 175, 55, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+      }
+      @keyframes ctaFloatPulse {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(235, 208, 112, 0.75), 0 6px 20px rgba(212, 175, 55, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+        50% {
+          transform: scale(1.05);
+          box-shadow: 0 0 0 9px rgba(235, 208, 112, 0), 0 10px 28px rgba(212, 175, 55, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(235, 208, 112, 0), 0 6px 20px rgba(212, 175, 55, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+      }
+      @keyframes ctaShine {
+        0% { transform: translateX(-140%) skewX(-22deg); }
+        55%, 100% { transform: translateX(260%) skewX(-22deg); }
+      }
+      .btn-gold {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(180deg, #f3dc84 0%, #d4af37 52%, #b89122 100%);
+        color: #0d0616;
+        min-height: 56px;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        will-change: transform, box-shadow;
+        animation: ctaPulse 1.45s ease-in-out infinite;
+        transition: filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .btn-gold::after,
+      .cta-pulse-float::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 45%;
+        background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+        pointer-events: none;
+        animation: ctaShine 2.2s ease-in-out infinite;
+      }
+      .cta-pulse-float {
+        will-change: transform, box-shadow;
+        animation: ctaFloatPulse 1.3s ease-in-out infinite;
+      }
+      .btn-gold:hover {
+        filter: brightness(1.08);
+        animation-play-state: paused;
+        transform: scale(1.03);
+      }
+      .btn-gold:active {
+        transform: scale(0.98);
+      }
+      .faq-answer {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 260ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .faq-item[data-open="true"] .faq-answer {
+        grid-template-rows: 1fr;
+      }
+      .faq-item[data-open="true"] .faq-chevron {
+        transform: rotate(180deg);
+      }
+      .faq-answer-inner {
+        overflow: hidden;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .btn-gold,
+        .cta-pulse-float,
+        .btn-gold::after,
+        .cta-pulse-float::after {
+          animation: none;
+        }
+        .btn-gold,
+        .faq-answer {
+          transition: none;
+        }
+      }
+    </style>
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1918242086026766');
+    fbq('track', 'PageView');
+    </script>
+    <!-- End Meta Pixel Code -->
+  </head>
+  <body class="mystic-bg min-h-screen text-white">
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1918242086026766&ev=PageView&noscript=1"
+    /></noscript>
+    <main>
+      <!-- 1) TOPO / HERO -->
+      <section class="px-4 pt-16 pb-12">
+        <div class="mx-auto max-w-[480px] text-center">
+          <div class="mx-auto h-[160px] w-[160px] overflow-hidden rounded-full border-2 border-[#d4af37] bg-[#170d26] shadow-[0_0_32px_rgba(212,175,55,0.28)]">
+            <img
+              src="/assets/aistudio/Foto_de_perfil_da_Cigana_Luna_215a0ae3.jpg"
+              alt="Cigana Luna"
+              class="h-full w-full object-cover object-[50%_25%]"
+            />
+          </div>
+
+          <p class="font-heading mt-4 text-2xl sm:text-[28px] font-bold tracking-tight text-white">
+            🔮 Cigana Luna
+          </p>
+
+          <p class="mt-1.5 inline-flex items-center justify-center gap-2 text-[15px] font-medium text-[#e9e0f5]">
+            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#22c55e]" aria-hidden="true"></span>
+            <span>Atendendo agora</span>
+          </p>
+
+          <div class="mt-4">
+            <p class="inline-block border-y border-[#d4af37]/50 px-3 py-1.5 text-xs sm:text-[13px] font-bold uppercase tracking-[0.08em] text-[#ebd070]">
+              ✨ CONSULTA ONLINE COM SIGILO TOTAL ✨
+            </p>
+          </div>
+
+          <h1
+            class="font-heading mt-4 text-[31px] sm:text-[38px] font-bold leading-[1.16] tracking-tight text-white"
+            style="text-wrap: balance"
+          >
+            Você vai entrar em 2027 com as <span class="text-[#d4af37]">MESMAS</span> dúvidas que te travaram em 2026?
+          </h1>
+
+          <p class="mt-4 text-[15px] sm:text-[17px] leading-relaxed text-[#e5dcf0]">
+            Amor, traição, dinheiro, trabalho, futuro... A Cigana Luna abre o Baralho Cigano e responde o que está tirando o seu sono — direto no seu WhatsApp, em até 1 hora.
+          </p>
+
+          <div class="mt-5">
+            <a
+              href="#pacotes"
+              class="btn-gold flex w-full items-center justify-center rounded-xl px-4 text-[15px] sm:text-base uppercase leading-snug text-center"
+            >
+              QUERO MINHAS RESPOSTAS AGORA
+            </a>
+          </div>
+
+          <div class="mt-8 space-y-3 text-left">
+            <div class="rounded-2xl border border-[#d4af37]/25 bg-[#170d26]/90 px-4 py-3.5 text-[15px] leading-relaxed text-[#e5dcf0]">
+              <strong class="font-semibold text-[#ebd070]">É sigiloso?</strong> — Totalmente. A consulta é só entre você e a Luna, no seu WhatsApp.
+            </div>
+            <div class="rounded-2xl border border-[#d4af37]/25 bg-[#170d26]/90 px-4 py-3.5 text-[15px] leading-relaxed text-[#e5dcf0]">
+              <strong class="font-semibold text-[#ebd070]">Recebo quando?</strong> — Em até 1 hora.
+            </div>
+            <div class="rounded-2xl border border-[#d4af37]/25 bg-[#170d26]/90 px-4 py-3.5 text-[15px] leading-relaxed text-[#e5dcf0]">
+              <strong class="font-semibold text-[#ebd070]">Preciso ir a algum lugar?</strong> — Não. É 100% online, de onde você estiver.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2) TEMAS / O QUE VOCÊ PODE PERGUNTAR -->
+      <section id="temas" class="px-4 py-12 border-t border-white/10">
+        <div class="mx-auto max-w-[480px]">
+          <h2 class="font-heading text-center text-[28px] sm:text-[32px] font-bold leading-tight text-[#d4af37]">
+            O que as cartas podem te mostrar
+          </h2>
+          <p class="mt-4 text-center text-[15px] sm:text-base leading-relaxed text-[#e5dcf0]">
+            Essas são perguntas reais de quem já consultou. Se a sua dúvida é parecida, as cartas respondem:
+          </p>
+
+          <div class="mt-8 space-y-6">
+            <div class="rounded-2xl border border-[#d4af37]/25 bg-[#150b23]/95 p-5">
+              <h3 class="font-heading text-lg font-bold text-white mb-4">❤️ Amor e relacionamento</h3>
+              <div class="space-y-2.5">
+                <div class="rounded-2xl rounded-tl-sm border border-white/10 bg-[#231438] px-4 py-3 text-[15px] leading-snug text-white">O que ele sentiu depois do nosso encontro?</div>
+                <div class="rounded-2xl rounded-tl-sm border border-white/10 bg-[#231438] px-4 py-3 text-[15px] leading-snug text-white">Ele vai me procurar de novo?</div>
+                <div class="rounded-2xl rounded-tl-sm border border-white/10 bg-[#231438] px-4 py-3 text-[15px] leading-snug text-white">A gente vai voltar a ficar juntos?</div>
+                <div class="rounded-2xl rounded-tl-sm border border-white/10 bg-[#231438] px-4 py-3 text-[15px] leading-snug text-white">Isso vai dar em compromisso?</div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-[#d4af37]/25 bg-[#150b23]/95 p-5">
+              <h3 class="font-heading text-lg font-bold text-white mb-4">👀 Ex, traição e segredos</h3>
+              <div class="space-y-2.5">
+                <div class="rounded-2xl rounded-tl-sm border border-white/10 bg-[#231438] px-4 py-3 text-[15px] leading-snug text-white">Ele tá com a ex? Tá me traindo?</div>
+                <div class="rounded-2xl rounded-tl-sm border border-white/10 bg-[#231438] px-4 py-3 text-[15px] leading-snug text-white">O que ele esconde de mim?</div>
+                <div class="rounded-2xl rounded-tl-sm border border-white/10 bg-[#231438] px-4 py-3 text-[15px] leading-snug text-white">Ele gosta de mim de verdade ou tá me enrolando?</div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-[#d4af37]/25 bg-[#150b23]/95 p-5">
+              <h3 class="font-heading text-lg font-bold text-white mb-4">💰 Dinheiro, trabalho e 2027</h3>
+              <div class="space-y-2.5">
+                <div class="rounded-2xl rounded-tl-sm border border-white/10 bg-[#231438] px-4 py-3 text-[15px] leading-snug text-white">Vou conseguir um emprego melhor em 2027?</div>
+                <div class="rounded-2xl rounded-tl-sm border border-white/10 bg-[#231438] px-4 py-3 text-[15px] leading-snug text-white">O dinheiro vai destravar pra mim?</div>
+                <div class="rounded-2xl rounded-tl-sm border border-white/10 bg-[#231438] px-4 py-3 text-[15px] leading-snug text-white">Devo aceitar essa proposta ou esperar?</div>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-7 text-center text-[15px] sm:text-base leading-relaxed text-[#ebd070]">
+            Não achou a sua dúvida? Você pergunta do SEU jeito — a Luna responde sobre a sua vida, não um texto pronto.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3) COMO FUNCIONA -->
+      <section id="como-funciona" class="px-4 py-12 border-t border-white/10">
+        <div class="mx-auto max-w-[480px] md:max-w-[900px]">
+          <h2 class="font-heading text-center text-[28px] sm:text-[32px] font-bold leading-tight text-[#d4af37]">
+            Como funciona a sua consulta
+          </h2>
+
+          <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
+            <div class="rounded-2xl border border-[#d4af37]/25 bg-[#170d26]/95 p-5 text-left">
+              <p class="text-[17px] font-bold text-white leading-snug"><span class="mr-2">1️⃣</span>Adquira seu pacote</p>
+              <p class="mt-2.5 text-[15px] leading-relaxed text-[#e5dcf0]">Escolha e adquira seu pacote aqui embaixo.</p>
+            </div>
+            <div class="rounded-2xl border border-[#d4af37]/25 bg-[#170d26]/95 p-5 text-left">
+              <p class="text-[17px] font-bold text-white leading-snug"><span class="mr-2">2️⃣</span>Faça suas perguntas</p>
+              <p class="mt-2.5 text-[15px] leading-relaxed text-[#e5dcf0]">Você é chamada no WhatsApp e pergunta tudo o que quiser, do seu jeito.</p>
+            </div>
+            <div class="rounded-2xl border border-[#d4af37]/25 bg-[#170d26]/95 p-5 text-left">
+              <p class="text-[17px] font-bold text-white leading-snug"><span class="mr-2">3️⃣</span>Receba as respostas</p>
+              <p class="mt-2.5 text-[15px] leading-relaxed text-[#e5dcf0]">Em até 1 hora, suas respostas chegam em texto no seu WhatsApp, com sigilo total.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4) PROVAS / PRINTS -->
+      <section class="px-4 py-12 border-t border-white/10">
+        <div class="mx-auto max-w-[480px]">
+          <h2 class="font-heading text-center text-[28px] sm:text-[32px] font-bold leading-tight text-[#d4af37]">
+            Quem consultou, conta 💬
+          </h2>
+          <div class="mt-8 grid grid-cols-1 gap-5">
+            <div class="aspect-[9/16] w-full rounded-2xl border border-dashed border-[#d4af37]/50 bg-[#150b23]/90 flex items-center justify-center text-base font-semibold tracking-wider text-[#ebd070]" role="img" aria-label="[PRINT_1]">[PRINT_1]</div>
+            <div class="aspect-[9/16] w-full rounded-2xl border border-dashed border-[#d4af37]/50 bg-[#150b23]/90 flex items-center justify-center text-base font-semibold tracking-wider text-[#ebd070]" role="img" aria-label="[PRINT_2]">[PRINT_2]</div>
+            <div class="aspect-[9/16] w-full rounded-2xl border border-dashed border-[#d4af37]/50 bg-[#150b23]/90 flex items-center justify-center text-base font-semibold tracking-wider text-[#ebd070]" role="img" aria-label="[PRINT_3]">[PRINT_3]</div>
+            <div class="aspect-[9/16] w-full rounded-2xl border border-dashed border-[#d4af37]/50 bg-[#150b23]/90 flex items-center justify-center text-base font-semibold tracking-wider text-[#ebd070]" role="img" aria-label="[PRINT_4]">[PRINT_4]</div>
+            <div class="aspect-[9/16] w-full rounded-2xl border border-dashed border-[#d4af37]/50 bg-[#150b23]/90 flex items-center justify-center text-base font-semibold tracking-wider text-[#ebd070]" role="img" aria-label="[PRINT_5]">[PRINT_5]</div>
+            <div class="aspect-[9/16] w-full rounded-2xl border border-dashed border-[#d4af37]/50 bg-[#150b23]/90 flex items-center justify-center text-base font-semibold tracking-wider text-[#ebd070]" role="img" aria-label="[PRINT_6]">[PRINT_6]</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5) INCLUSO NA CONSULTA -->
+      <section class="px-4 py-12 border-t border-white/10">
+        <div class="mx-auto max-w-[480px]">
+          <h2 class="font-heading text-center text-[28px] sm:text-[32px] font-bold leading-tight text-[#d4af37]">
+            Tudo o que está incluso
+          </h2>
+          <ul class="mt-8 space-y-3 rounded-2xl border border-[#d4af37]/25 bg-[#170d26]/95 p-5 sm:p-6">
+            <li class="flex items-start gap-3 text-[15px] sm:text-base leading-relaxed text-white"><span class="font-bold text-[#d4af37] shrink-0">✓</span><span>Respostas personalizadas pro seu caso (nada de texto pronto)</span></li>
+            <li class="flex items-start gap-3 text-[15px] sm:text-base leading-relaxed text-white"><span class="font-bold text-[#d4af37] shrink-0">✓</span><span>Entrega em texto no seu WhatsApp</span></li>
+            <li class="flex items-start gap-3 text-[15px] sm:text-base leading-relaxed text-white"><span class="font-bold text-[#d4af37] shrink-0">✓</span><span>Resposta em até 1 hora</span></li>
+            <li class="flex items-start gap-3 text-[15px] sm:text-base leading-relaxed text-white"><span class="font-bold text-[#d4af37] shrink-0">✓</span><span>Sigilo absoluto — ninguém fica sabendo</span></li>
+            <li class="flex items-start gap-3 text-[15px] sm:text-base leading-relaxed text-white"><span class="font-bold text-[#d4af37] shrink-0">✓</span><span>Pergunte sobre qualquer tema: amor, dinheiro, trabalho, família, futuro</span></li>
+            <li class="flex items-start gap-3 text-[15px] sm:text-base leading-relaxed text-white"><span class="font-bold text-[#d4af37] shrink-0">✓</span><span>Atendimento todos os dias</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 6) PACOTES / OFERTA -->
+      <section id="pacotes" class="px-4 py-12 border-t border-white/10 scroll-mt-4">
+        <div class="mx-auto max-w-[480px]">
+          <h2 class="font-heading text-center text-[28px] sm:text-[32px] font-bold leading-tight text-[#d4af37]">
+            Escolha sua consulta
+          </h2>
+
+          <div class="mt-8 space-y-5">
+            <article class="rounded-2xl border border-[#d4af37]/30 bg-[#150b23]/95 px-5 py-6 text-center">
+              <h3 class="font-heading text-xl font-bold text-white">3 PERGUNTAS — <span class="text-[#ebd070] tabular-nums">R$ 19,90</span></h3>
+              <a href="[LINK_CHECKOUT_3]" class="btn-gold mt-5 flex w-full items-center justify-center rounded-xl px-4 text-[15px] sm:text-base uppercase leading-snug text-center">QUERO MINHAS RESPOSTAS AGORA</a>
+            </article>
+
+            <article class="rounded-3xl border-2 border-[#d4af37] bg-[#1e1030] px-6 py-8 text-center shadow-[0_12px_40px_rgba(212,175,55,0.22)]">
+              <p class="mb-3 inline-block rounded-lg bg-[#d4af37] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#0d0616]">⭐ MAIS ESCOLHIDO</p>
+              <h3 class="font-heading text-[24px] sm:text-[26px] font-bold text-white">20 PERGUNTAS</h3>
+              <p class="font-heading mt-2 text-[42px] sm:text-[46px] font-extrabold leading-none text-[#ebd070] tabular-nums">R$ 49,00</p>
+              <p class="mt-4 text-[15px] sm:text-base leading-relaxed text-[#f1ebf8]">Pra olhar tudo: o amor, essa pessoa, o dinheiro e o seu 2027 inteiro. Sai por menos de R$ 2,50 por pergunta.</p>
+              <a href="[LINK_CHECKOUT_20]" class="btn-gold mt-6 flex w-full items-center justify-center rounded-xl px-4 text-[15px] sm:text-base uppercase leading-snug text-center">QUERO MINHAS RESPOSTAS AGORA</a>
+            </article>
+
+            <article class="rounded-2xl border border-[#d4af37]/30 bg-[#150b23]/95 px-5 py-6 text-center">
+              <h3 class="font-heading text-xl font-bold text-white">10 PERGUNTAS — <span class="text-[#ebd070] tabular-nums">R$ 25,00</span></h3>
+              <a href="[LINK_CHECKOUT_5]" class="btn-gold mt-5 flex w-full items-center justify-center rounded-xl px-4 text-[15px] sm:text-base uppercase leading-snug text-center">QUERO MINHAS RESPOSTAS AGORA</a>
+            </article>
+          </div>
+
+          <p class="mt-6 text-center text-sm leading-relaxed text-[#d8cde6]">
+            🔒 Pagamento 100% seguro • Pix ou cartão • As vagas do dia são limitadas: cada leitura é feita à mão, uma por uma
+          </p>
+        </div>
+      </section>
+
+      <!-- 7) GARANTIA -->
+      <section class="px-4 py-12 border-t border-white/10">
+        <div class="mx-auto max-w-[480px]">
+          <div class="rounded-2xl border border-[#d4af37]/40 bg-[#170d26]/95 px-6 py-8 text-center">
+            <h2 class="font-heading text-[24px] sm:text-[28px] font-bold leading-tight text-[#d4af37]">
+              Sua consulta está protegida 🛡️
+            </h2>
+            <p class="mt-4 text-[15px] sm:text-base leading-relaxed text-white">
+              Se a sua consulta não for entregue em até 1 hora, você recebe 100% do seu dinheiro de volta. Simples assim.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8) DIFERENCIAIS -->
+      <section class="px-4 py-12 border-t border-white/10">
+        <div class="mx-auto max-w-[480px]">
+          <h2 class="font-heading text-center text-[28px] sm:text-[32px] font-bold leading-tight text-[#d4af37]">
+            Por que a Cigana Luna?
+          </h2>
+
+          <div class="mt-8 grid grid-cols-1 gap-4">
+            <div class="rounded-2xl border border-[#d4af37]/25 bg-[#150b23]/95 p-5">
+              <h3 class="text-[15px] font-extrabold uppercase tracking-wider text-[#ebd070]">SIGILO TOTAL</h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-[#e5dcf0]">Sua consulta fica só entre você e a Luna. Nada é postado, nada é compartilhado.</p>
+            </div>
+            <div class="rounded-2xl border border-[#d4af37]/25 bg-[#150b23]/95 p-5">
+              <h3 class="text-[15px] font-extrabold uppercase tracking-wider text-[#ebd070]">RESPOSTA EM ATÉ 1 HORA</h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-[#e5dcf0]">Nada de esperar dias. Perguntou, recebeu.</p>
+            </div>
+            <div class="rounded-2xl border border-[#d4af37]/25 bg-[#150b23]/95 p-5">
+              <h3 class="text-[15px] font-extrabold uppercase tracking-wider text-[#ebd070]">LEITURA DE VERDADE</h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-[#e5dcf0]">Cada resposta é aberta nas cartas pro seu caso, com o seu nome e a sua situação. Não é robô nem texto copiado.</p>
+            </div>
+            <div class="rounded-2xl border border-[#d4af37]/25 bg-[#150b23]/95 p-5">
+              <h3 class="text-[15px] font-extrabold uppercase tracking-wider text-[#ebd070]">100% ONLINE</h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-[#e5dcf0]">Do seu celular, de qualquer lugar do Brasil, a qualquer hora.</p>
+            </div>
+            <div class="rounded-2xl border border-[#d4af37]/25 bg-[#150b23]/95 p-5">
+              <h3 class="text-[15px] font-extrabold uppercase tracking-wider text-[#ebd070]">PAGAMENTO SEGURO</h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-[#e5dcf0]">Você paga em checkout oficial, com Pix ou cartão.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9) PERGUNTAS FREQUENTES -->
+      <section id="faq" class="px-4 py-12 border-t border-white/10">
+        <div class="mx-auto max-w-[480px]">
+          <h2 class="font-heading text-center text-[28px] sm:text-[32px] font-bold leading-tight text-[#d4af37]">
+            Perguntas Frequentes
+          </h2>
+
+          <div class="mt-8 space-y-3" id="faq-list">
+            <div class="faq-item rounded-2xl border border-white/10 bg-[#150b23]" data-open="false">
+              <button type="button" aria-expanded="false" class="faq-toggle flex w-full min-h-[56px] items-center justify-between gap-4 px-5 py-4 text-left text-[15px] sm:text-base font-semibold text-white">
+                <span>Posso perguntar sobre qualquer assunto?</span>
+                <svg class="faq-chevron h-5 w-5 shrink-0 text-[#d4af37] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-answer"><div class="faq-answer-inner"><p class="px-5 pb-5 text-[15px] leading-relaxed text-[#e5dcf0]">Pode. Amor, traição, ex, dinheiro, trabalho, família, futuro... você pergunta com as suas palavras e a Luna abre as cartas pro seu caso.</p></div></div>
+            </div>
+
+            <div class="faq-item rounded-2xl border border-white/10 bg-[#150b23]" data-open="false">
+              <button type="button" aria-expanded="false" class="faq-toggle flex w-full min-h-[56px] items-center justify-between gap-4 px-5 py-4 text-left text-[15px] sm:text-base font-semibold text-white">
+                <span>É sigiloso mesmo?</span>
+                <svg class="faq-chevron h-5 w-5 shrink-0 text-[#d4af37] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-answer"><div class="faq-answer-inner"><p class="px-5 pb-5 text-[15px] leading-relaxed text-[#e5dcf0]">Totalmente. A consulta é só entre você e a Cigana Luna, no seu WhatsApp. Nada é postado nem compartilhado.</p></div></div>
+            </div>
+
+            <div class="faq-item rounded-2xl border border-white/10 bg-[#150b23]" data-open="false">
+              <button type="button" aria-expanded="false" class="faq-toggle flex w-full min-h-[56px] items-center justify-between gap-4 px-5 py-4 text-left text-[15px] sm:text-base font-semibold text-white">
+                <span>Como recebo minhas respostas?</span>
+                <svg class="faq-chevron h-5 w-5 shrink-0 text-[#d4af37] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-answer"><div class="faq-answer-inner"><p class="px-5 pb-5 text-[15px] leading-relaxed text-[#e5dcf0]">Você é chamada no WhatsApp e recebe as respostas em texto, em até 1 hora.</p></div></div>
+            </div>
+
+            <div class="faq-item rounded-2xl border border-white/10 bg-[#150b23]" data-open="false">
+              <button type="button" aria-expanded="false" class="faq-toggle flex w-full min-h-[56px] items-center justify-between gap-4 px-5 py-4 text-left text-[15px] sm:text-base font-semibold text-white">
+                <span>Como eu pago?</span>
+                <svg class="faq-chevron h-5 w-5 shrink-0 text-[#d4af37] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-answer"><div class="faq-answer-inner"><p class="px-5 pb-5 text-[15px] leading-relaxed text-[#e5dcf0]">Pix ou cartão de crédito, em checkout seguro.</p></div></div>
+            </div>
+
+            <div class="faq-item rounded-2xl border border-white/10 bg-[#150b23]" data-open="false">
+              <button type="button" aria-expanded="false" class="faq-toggle flex w-full min-h-[56px] items-center justify-between gap-4 px-5 py-4 text-left text-[15px] sm:text-base font-semibold text-white">
+                <span>Preciso mandar foto ou ir a algum lugar?</span>
+                <svg class="faq-chevron h-5 w-5 shrink-0 text-[#d4af37] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-answer"><div class="faq-answer-inner"><p class="px-5 pb-5 text-[15px] leading-relaxed text-[#e5dcf0]">Não. A leitura é 100% online, pelo Baralho Cigano. Você só precisa fazer as suas perguntas.</p></div></div>
+            </div>
+
+            <div class="faq-item rounded-2xl border border-white/10 bg-[#150b23]" data-open="false">
+              <button type="button" aria-expanded="false" class="faq-toggle flex w-full min-h-[56px] items-center justify-between gap-4 px-5 py-4 text-left text-[15px] sm:text-base font-semibold text-white">
+                <span>As cartas garantem o futuro?</span>
+                <svg class="faq-chevron h-5 w-5 shrink-0 text-[#d4af37] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-answer"><div class="faq-answer-inner"><p class="px-5 pb-5 text-[15px] leading-relaxed text-[#e5dcf0]">As cartas mostram tendências e caminhos — quem decide é você. Conteúdo de entretenimento e orientação espiritual.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10) FECHAMENTO -->
+      <section class="px-4 py-14 border-t border-white/10">
+        <div class="mx-auto max-w-[480px] text-center">
+          <h2 class="font-heading text-[30px] sm:text-[34px] font-bold leading-tight text-white">
+            Não vire o ano no escuro
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-[#e5dcf0]">
+            Enquanto você tenta adivinhar sozinha o que essa pessoa sente e o que vem por aí, as cartas já têm a resposta. Pergunte hoje e entre em 2027 sabendo.
+          </p>
+          <div class="mt-7">
+            <a
+              href="#pacotes"
+              class="btn-gold flex w-full items-center justify-center rounded-xl px-4 text-[15px] sm:text-base uppercase leading-snug text-center"
+            >
+              QUERO MINHAS RESPOSTAS AGORA
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 11) RODAPÉ -->
+    <footer class="border-t border-white/10 bg-[#090410] px-4 py-8 text-center">
+      <div class="mx-auto max-w-[480px] space-y-2">
+        <p class="text-[15px] font-medium text-[#e5dcf0]">Cigana Luna 🔮 — Atendimento online para todo o Brasil</p>
+        <p class="text-sm text-[#b9abcb]">Conteúdo de entretenimento. © 2026</p>
+      </div>
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE SUPERIOR DIREITO -->
+    <a
+      href="#pacotes"
+      class="cta-pulse-float fixed top-3 right-3 z-50 inline-flex items-center justify-center rounded-lg bg-gradient-to-b from-[#ebd070] via-[#d4af37] to-[#b89122] px-3 py-2 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.02em] leading-tight text-[#0d0616] transition-transform duration-150 hover:brightness-105 active:scale-95 whitespace-nowrap overflow-hidden"
+    >
+      QUERO MINHAS RESPOSTAS AGORA
+    </a>
+
+    <script>
+      document.querySelectorAll('.faq-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const wasOpen = item.getAttribute('data-open') === 'true';
+          document.querySelectorAll('.faq-item').forEach((other) => {
+            other.setAttribute('data-open', 'false');
+            other.classList.remove('border-[#d4af37]/60', 'bg-[#1a0f2b]');
+            other.classList.add('border-white/10', 'bg-[#150b23]');
+            const otherBtn = other.querySelector('.faq-toggle');
+            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+          });
+          if (!wasOpen) {
+            item.setAttribute('data-open', 'true');
+            item.classList.remove('border-white/10', 'bg-[#150b23]');
+            item.classList.add('border-[#d4af37]/60', 'bg-[#1a0f2b]');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

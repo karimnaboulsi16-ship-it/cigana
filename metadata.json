@@ -1,0 +1,6 @@
+{
+  "name": "Viral Pack Pro | +250.000 Vídeos Virais Prontos",
+  "description": "Mais de 250.000 Vídeos Virais Sem Rosto — Prontos Para Postar nas Suas Redes Hoje Mesmo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
