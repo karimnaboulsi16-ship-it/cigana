@@ -191,6 +191,25 @@ body {
   overflow: hidden;
 }
 
+@keyframes printsMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.prints-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: printsMarquee 15s linear infinite;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -198,7 +217,8 @@ body {
   .btn-gold,
   .cta-pulse-float,
   .btn-gold::after,
-  .cta-pulse-float::after {
+  .cta-pulse-float::after,
+  .prints-marquee-track {
     animation: none;
   }
   .btn-gold,

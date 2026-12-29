@@ -132,6 +132,19 @@
       .faq-answer-inner {
         overflow: hidden;
       }
+      @keyframes printsMarquee {
+        0% { transform: translate3d(0, 0, 0); }
+        100% { transform: translate3d(-50%, 0, 0); }
+      }
+      .prints-marquee-track {
+        display: flex;
+        width: max-content;
+        will-change: transform;
+        animation: printsMarquee 15s linear infinite;
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
       @media (prefers-reduced-motion: reduce) {
         html {
           scroll-behavior: auto;
@@ -139,7 +152,8 @@
         .btn-gold,
         .cta-pulse-float,
         .btn-gold::after,
-        .cta-pulse-float::after {
+        .cta-pulse-float::after,
+        .prints-marquee-track {
           animation: none;
         }
         .btn-gold,
@@ -299,18 +313,33 @@
       </section>
 
       <!-- 4) PROVAS / PRINTS -->
-      <section class="px-4 py-12 border-t border-white/10">
-        <div class="mx-auto max-w-[480px]">
+      <section class="py-12 border-t border-white/10 overflow-hidden">
+        <div class="mx-auto max-w-[480px] px-4">
           <h2 class="font-heading text-center text-[28px] sm:text-[32px] font-bold leading-tight text-[#d4af37]">
             Quem consultou, conta 💬
           </h2>
-          <div class="mt-8 grid grid-cols-1 gap-5">
-            <div class="aspect-[9/16] w-full rounded-2xl border border-dashed border-[#d4af37]/50 bg-[#150b23]/90 flex items-center justify-center text-base font-semibold tracking-wider text-[#ebd070]" role="img" aria-label="[PRINT_1]">[PRINT_1]</div>
-            <div class="aspect-[9/16] w-full rounded-2xl border border-dashed border-[#d4af37]/50 bg-[#150b23]/90 flex items-center justify-center text-base font-semibold tracking-wider text-[#ebd070]" role="img" aria-label="[PRINT_2]">[PRINT_2]</div>
-            <div class="aspect-[9/16] w-full rounded-2xl border border-dashed border-[#d4af37]/50 bg-[#150b23]/90 flex items-center justify-center text-base font-semibold tracking-wider text-[#ebd070]" role="img" aria-label="[PRINT_3]">[PRINT_3]</div>
-            <div class="aspect-[9/16] w-full rounded-2xl border border-dashed border-[#d4af37]/50 bg-[#150b23]/90 flex items-center justify-center text-base font-semibold tracking-wider text-[#ebd070]" role="img" aria-label="[PRINT_4]">[PRINT_4]</div>
-            <div class="aspect-[9/16] w-full rounded-2xl border border-dashed border-[#d4af37]/50 bg-[#150b23]/90 flex items-center justify-center text-base font-semibold tracking-wider text-[#ebd070]" role="img" aria-label="[PRINT_5]">[PRINT_5]</div>
-            <div class="aspect-[9/16] w-full rounded-2xl border border-dashed border-[#d4af37]/50 bg-[#150b23]/90 flex items-center justify-center text-base font-semibold tracking-wider text-[#ebd070]" role="img" aria-label="[PRINT_6]">[PRINT_6]</div>
+        </div>
+
+        <div class="relative mx-auto mt-8 max-w-[960px] overflow-hidden select-none pointer-events-none" aria-label="Depoimentos em carrossel">
+          <div class="prints-marquee-track">
+            <div class="mr-4 h-[296px] w-[296px] sm:h-[320px] sm:w-[320px] shrink-0 overflow-hidden rounded-2xl border border-[#d4af37]/35 bg-[#150b23] shadow-[0_10px_28px_rgba(0,0,0,0.45)]">
+              <img src="/assets/aistudio/9384e579-0dc7-41f5-b24f-e7dfc947d868_7a95119f.png" alt="Depoimento de cliente 1" draggable="false" class="h-full w-full object-cover object-bottom pointer-events-none select-none" />
+            </div>
+            <div class="mr-4 h-[296px] w-[296px] sm:h-[320px] sm:w-[320px] shrink-0 overflow-hidden rounded-2xl border border-[#d4af37]/35 bg-[#150b23] shadow-[0_10px_28px_rgba(0,0,0,0.45)]">
+              <img src="/assets/aistudio/15794600-4abb-4cbe-914c-ecdd6c18d0b2_5aa68aa2.png" alt="Depoimento de cliente 2" draggable="false" class="h-full w-full object-cover object-bottom pointer-events-none select-none" />
+            </div>
+            <div class="mr-4 h-[296px] w-[296px] sm:h-[320px] sm:w-[320px] shrink-0 overflow-hidden rounded-2xl border border-[#d4af37]/35 bg-[#150b23] shadow-[0_10px_28px_rgba(0,0,0,0.45)]">
+              <img src="/assets/aistudio/ea9252af-91e9-4291-895d-9c8fcf550b1f_03ec37b3.png" alt="Depoimento de cliente 3" draggable="false" class="h-full w-full object-cover object-bottom pointer-events-none select-none" />
+            </div>
+            <div class="mr-4 h-[296px] w-[296px] sm:h-[320px] sm:w-[320px] shrink-0 overflow-hidden rounded-2xl border border-[#d4af37]/35 bg-[#150b23] shadow-[0_10px_28px_rgba(0,0,0,0.45)]" aria-hidden="true">
+              <img src="/assets/aistudio/9384e579-0dc7-41f5-b24f-e7dfc947d868_7a95119f.png" alt="" draggable="false" class="h-full w-full object-cover object-bottom pointer-events-none select-none" />
+            </div>
+            <div class="mr-4 h-[296px] w-[296px] sm:h-[320px] sm:w-[320px] shrink-0 overflow-hidden rounded-2xl border border-[#d4af37]/35 bg-[#150b23] shadow-[0_10px_28px_rgba(0,0,0,0.45)]" aria-hidden="true">
+              <img src="/assets/aistudio/15794600-4abb-4cbe-914c-ecdd6c18d0b2_5aa68aa2.png" alt="" draggable="false" class="h-full w-full object-cover object-bottom pointer-events-none select-none" />
+            </div>
+            <div class="mr-4 h-[296px] w-[296px] sm:h-[320px] sm:w-[320px] shrink-0 overflow-hidden rounded-2xl border border-[#d4af37]/35 bg-[#150b23] shadow-[0_10px_28px_rgba(0,0,0,0.45)]" aria-hidden="true">
+              <img src="/assets/aistudio/ea9252af-91e9-4291-895d-9c8fcf550b1f_03ec37b3.png" alt="" draggable="false" class="h-full w-full object-cover object-bottom pointer-events-none select-none" />
+            </div>
           </div>
         </div>
       </section>
@@ -341,21 +370,21 @@
 
           <div class="mt-8 space-y-5">
             <article class="rounded-2xl border border-[#d4af37]/30 bg-[#150b23]/95 px-5 py-6 text-center">
-              <h3 class="font-heading text-xl font-bold text-white">3 PERGUNTAS — <span class="text-[#ebd070] tabular-nums">R$ 19,90</span></h3>
-              <a href="[LINK_CHECKOUT_3]" class="btn-gold mt-5 flex w-full items-center justify-center rounded-xl px-4 text-[15px] sm:text-base uppercase leading-snug text-center">QUERO MINHAS RESPOSTAS AGORA</a>
+              <h3 class="font-heading text-xl font-bold text-white">4 PERGUNTAS — <span class="text-[#ebd070] tabular-nums">R$ 19,90</span></h3>
+              <a href="https://pay.wiapy.com/UOtag9G2MiZ" target="_blank" rel="noopener noreferrer" class="btn-gold mt-5 flex w-full items-center justify-center rounded-xl px-4 text-[15px] sm:text-base uppercase leading-snug text-center">QUERO MINHAS RESPOSTAS AGORA</a>
             </article>
 
             <article class="rounded-3xl border-2 border-[#d4af37] bg-[#1e1030] px-6 py-8 text-center shadow-[0_12px_40px_rgba(212,175,55,0.22)]">
               <p class="mb-3 inline-block rounded-lg bg-[#d4af37] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#0d0616]">⭐ MAIS ESCOLHIDO</p>
               <h3 class="font-heading text-[24px] sm:text-[26px] font-bold text-white">20 PERGUNTAS</h3>
-              <p class="font-heading mt-2 text-[42px] sm:text-[46px] font-extrabold leading-none text-[#ebd070] tabular-nums">R$ 49,00</p>
+              <p class="font-heading mt-2 text-[42px] sm:text-[46px] font-extrabold leading-none text-[#ebd070] tabular-nums">R$ 49</p>
               <p class="mt-4 text-[15px] sm:text-base leading-relaxed text-[#f1ebf8]">Pra olhar tudo: o amor, essa pessoa, o dinheiro e o seu 2027 inteiro. Sai por menos de R$ 2,50 por pergunta.</p>
-              <a href="[LINK_CHECKOUT_20]" class="btn-gold mt-6 flex w-full items-center justify-center rounded-xl px-4 text-[15px] sm:text-base uppercase leading-snug text-center">QUERO MINHAS RESPOSTAS AGORA</a>
+              <a href="https://pay.wiapy.com/yqWM-hgeMkP" target="_blank" rel="noopener noreferrer" class="btn-gold mt-6 flex w-full items-center justify-center rounded-xl px-4 text-[15px] sm:text-base uppercase leading-snug text-center">QUERO MINHAS RESPOSTAS AGORA</a>
             </article>
 
             <article class="rounded-2xl border border-[#d4af37]/30 bg-[#150b23]/95 px-5 py-6 text-center">
-              <h3 class="font-heading text-xl font-bold text-white">10 PERGUNTAS — <span class="text-[#ebd070] tabular-nums">R$ 25,00</span></h3>
-              <a href="[LINK_CHECKOUT_5]" class="btn-gold mt-5 flex w-full items-center justify-center rounded-xl px-4 text-[15px] sm:text-base uppercase leading-snug text-center">QUERO MINHAS RESPOSTAS AGORA</a>
+              <h3 class="font-heading text-xl font-bold text-white">10 PERGUNTAS — <span class="text-[#ebd070] tabular-nums">R$ 25</span></h3>
+              <a href="https://pay.wiapy.com/vnIzuLFYvYC" target="_blank" rel="noopener noreferrer" class="btn-gold mt-5 flex w-full items-center justify-center rounded-xl px-4 text-[15px] sm:text-base uppercase leading-snug text-center">QUERO MINHAS RESPOSTAS AGORA</a>
             </article>
           </div>
 

@@ -51,6 +51,21 @@ export const PLACEHOLDERS = {
   ],
 } as const;
 
+export const TESTIMONIAL_PRINTS: { src: string; alt: string }[] = [
+  {
+    src: '/assets/aistudio/9384e579-0dc7-41f5-b24f-e7dfc947d868_7a95119f.png',
+    alt: 'Depoimento de cliente 1',
+  },
+  {
+    src: '/assets/aistudio/15794600-4abb-4cbe-914c-ecdd6c18d0b2_5aa68aa2.png',
+    alt: 'Depoimento de cliente 2',
+  },
+  {
+    src: '/assets/aistudio/ea9252af-91e9-4291-895d-9c8fcf550b1f_03ec37b3.png',
+    alt: 'Depoimento de cliente 3',
+  },
+];
+
 export const PACKAGES_SECTION_ID = 'pacotes';
 
 export const QUICK_QA: QuickFaqItem[] = [
@@ -128,29 +143,29 @@ export const INCLUDED_ITEMS: string[] = [
 export const PACKAGES: PackageItem[] = [
   {
     id: 'pacote-3',
-    title: '3 PERGUNTAS',
+    title: '4 PERGUNTAS',
     price: 'R$ 19,90',
     buttonLabel: 'QUERO MINHAS RESPOSTAS AGORA',
-    href: PLACEHOLDERS.checkout3,
+    href: 'https://pay.wiapy.com/UOtag9G2MiZ',
     featured: false,
   },
   {
     id: 'pacote-20',
     title: '20 PERGUNTAS',
-    price: 'R$ 49,00',
+    price: 'R$ 49',
     badge: '⭐ MAIS ESCOLHIDO',
     description:
       'Pra olhar tudo: o amor, essa pessoa, o dinheiro e o seu 2027 inteiro. Sai por menos de R$ 2,50 por pergunta.',
     buttonLabel: 'QUERO MINHAS RESPOSTAS AGORA',
-    href: PLACEHOLDERS.checkout20,
+    href: 'https://pay.wiapy.com/yqWM-hgeMkP',
     featured: true,
   },
   {
     id: 'pacote-5',
     title: '10 PERGUNTAS',
-    price: 'R$ 25,00',
+    price: 'R$ 25',
     buttonLabel: 'QUERO MINHAS RESPOSTAS AGORA',
-    href: PLACEHOLDERS.checkout5,
+    href: 'https://pay.wiapy.com/vnIzuLFYvYC',
     featured: false,
   },
 ];

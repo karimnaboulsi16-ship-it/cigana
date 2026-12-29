@@ -7,8 +7,8 @@ import {
   INCLUDED_ITEMS,
   PACKAGES,
   PACKAGES_SECTION_ID,
-  PLACEHOLDERS,
   QUICK_QA,
+  TESTIMONIAL_PRINTS,
   TOPIC_GROUPS,
   scrollToPackages,
 } from './data/ciganaLuna';
@@ -163,24 +163,33 @@ export default function App() {
         </section>
 
         {/* 4) PROVAS / PRINTS */}
-        <section className="px-4 py-12 border-t border-white/10">
-          <div className="mx-auto max-w-[480px]">
+        <section className="py-12 border-t border-white/10 overflow-hidden">
+          <div className="mx-auto max-w-[480px] px-4">
             <h2
               className="font-heading text-center text-[28px] sm:text-[32px] font-bold leading-tight text-[#d4af37]"
               style={{ textWrap: 'balance' }}
             >
               Quem consultou, conta 💬
             </h2>
+          </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-5">
-              {PLACEHOLDERS.prints.map((label) => (
+          <div
+            className="relative mx-auto mt-8 max-w-[960px] overflow-hidden select-none pointer-events-none"
+            aria-label="Depoimentos em carrossel"
+          >
+            <div className="prints-marquee-track">
+              {[...TESTIMONIAL_PRINTS, ...TESTIMONIAL_PRINTS].map((item, idx) => (
                 <div
-                  key={label}
-                  className="aspect-[9/16] w-full rounded-2xl border border-dashed border-[#d4af37]/50 bg-[#150b23]/90 flex items-center justify-center text-base font-semibold tracking-wider text-[#ebd070]"
-                  role="img"
-                  aria-label={label}
+                  key={`${item.src}-${idx}`}
+                  className="mr-4 h-[296px] w-[296px] sm:h-[320px] sm:w-[320px] shrink-0 overflow-hidden rounded-2xl border border-[#d4af37]/35 bg-[#150b23] shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
+                  aria-hidden={idx >= TESTIMONIAL_PRINTS.length}
                 >
-                  {label}
+                  <img
+                    src={item.src}
+                    alt={idx < TESTIMONIAL_PRINTS.length ? item.alt : ''}
+                    draggable={false}
+                    className="h-full w-full object-cover object-bottom pointer-events-none select-none"
+                  />
                 </div>
               ))}
             </div>
@@ -248,6 +257,8 @@ export default function App() {
                     )}
                     <a
                       href={pkg.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="btn-gold mt-6 flex w-full items-center justify-center rounded-xl px-5 text-[15px] sm:text-base uppercase leading-snug text-center"
                     >
                       {pkg.buttonLabel}
@@ -264,6 +275,8 @@ export default function App() {
                     </h3>
                     <a
                       href={pkg.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="btn-gold mt-5 flex w-full items-center justify-center rounded-xl px-4 text-[15px] sm:text-base uppercase leading-snug text-center"
                     >
                       {pkg.buttonLabel}
