@@ -1,6 +1,5 @@
 import React from 'react';
 import { FaqAccordion } from './components/FaqAccordion';
-import { FixedActions } from './components/FixedActions';
 import {
   DIFFERENTIALS,
   HOW_IT_WORKS_STEPS,
@@ -23,12 +22,17 @@ export default function App() {
     <div className="mystic-bg min-h-screen text-white">
       <main>
         {/* 1) TOPO / HERO */}
-        <section className="px-4 pt-16 pb-12">
+        <section className="px-4 pt-8 pb-12">
           <div className="mx-auto max-w-[480px] text-center">
             <div className="mx-auto h-[160px] w-[160px] overflow-hidden rounded-full border-2 border-[#d4af37] bg-[#170d26] shadow-[0_0_32px_rgba(212,175,55,0.28)]">
               <img
-                src="/assets/aistudio/Foto_de_perfil_da_Cigana_Luna_215a0ae3.jpg"
+                src="/assets/opt/luna-avatar.webp"
                 alt="Cigana Luna"
+                width={160}
+                height={160}
+                loading="eager"
+                decoding="sync"
+                fetchPriority="high"
                 className="h-full w-full object-cover object-[50%_25%]"
               />
             </div>
@@ -45,14 +49,8 @@ export default function App() {
               <span>Atendendo agora</span>
             </p>
 
-            <div className="mt-4">
-              <p className="inline-block border-y border-[#d4af37]/50 px-3 py-1.5 text-xs sm:text-[13px] font-bold uppercase tracking-[0.08em] text-[#ebd070]">
-                ✨ CONSULTA ONLINE COM SIGILO TOTAL ✨
-              </p>
-            </div>
-
             <h1
-              className="font-heading mt-4 text-[31px] sm:text-[38px] font-bold leading-[1.16] tracking-tight text-white"
+              className="font-heading mt-5 text-[31px] sm:text-[38px] font-bold leading-[1.16] tracking-tight text-white"
               style={{ textWrap: 'balance' }}
             >
               Você vai entrar em 2027 com as{' '}
@@ -90,7 +88,7 @@ export default function App() {
         </section>
 
         {/* 2) TEMAS / O QUE VOCÊ PODE PERGUNTAR */}
-        <section id="temas" className="px-4 py-12 border-t border-white/10">
+        <section id="temas" className="cv-auto px-4 py-12 border-t border-white/10">
           <div className="mx-auto max-w-[480px]">
             <h2
               className="font-heading text-center text-[28px] sm:text-[32px] font-bold leading-tight text-[#d4af37]"
@@ -187,6 +185,10 @@ export default function App() {
                   <img
                     src={item.src}
                     alt={idx < TESTIMONIAL_PRINTS.length ? item.alt : ''}
+                    width={320}
+                    height={320}
+                    loading="eager"
+                    decoding="async"
                     draggable={false}
                     className="h-full w-full object-cover object-bottom pointer-events-none select-none"
                   />
@@ -197,7 +199,7 @@ export default function App() {
         </section>
 
         {/* 5) INCLUSO NA CONSULTA */}
-        <section className="px-4 py-12 border-t border-white/10">
+        <section className="cv-auto px-4 py-12 border-t border-white/10">
           <div className="mx-auto max-w-[480px]">
             <h2
               className="font-heading text-center text-[28px] sm:text-[32px] font-bold leading-tight text-[#d4af37]"
@@ -294,7 +296,7 @@ export default function App() {
         </section>
 
         {/* 7) GARANTIA */}
-        <section className="px-4 py-12 border-t border-white/10">
+        <section className="cv-auto px-4 py-12 border-t border-white/10">
           <div className="mx-auto max-w-[480px]">
             <div className="rounded-2xl border border-[#d4af37]/40 bg-[#170d26]/95 px-6 py-8 text-center">
               <h2
@@ -312,7 +314,7 @@ export default function App() {
         </section>
 
         {/* 8) DIFERENCIAIS */}
-        <section className="px-4 py-12 border-t border-white/10">
+        <section className="cv-auto px-4 py-12 border-t border-white/10">
           <div className="mx-auto max-w-[480px]">
             <h2
               className="font-heading text-center text-[28px] sm:text-[32px] font-bold leading-tight text-[#d4af37]"
@@ -340,7 +342,7 @@ export default function App() {
         </section>
 
         {/* 9) PERGUNTAS FREQUENTES */}
-        <section id="faq" className="px-4 py-12 border-t border-white/10">
+        <section id="faq" className="cv-auto px-4 py-12 border-t border-white/10">
           <div className="mx-auto max-w-[480px]">
             <h2
               className="font-heading text-center text-[28px] sm:text-[32px] font-bold leading-tight text-[#d4af37]"
@@ -390,8 +392,6 @@ export default function App() {
           <p className="text-sm text-[#b9abcb]">Conteúdo de entretenimento. © 2026</p>
         </div>
       </footer>
-
-      <FixedActions />
     </div>
   );
 }

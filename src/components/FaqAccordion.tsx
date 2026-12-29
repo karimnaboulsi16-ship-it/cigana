@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
 import { FAQ_ITEMS, toggleFaqIndex } from '../data/ciganaLuna';
 
 export const FaqAccordion: React.FC = () => {
@@ -30,12 +29,18 @@ export const FaqAccordion: React.FC = () => {
               className="flex w-full min-h-[56px] items-center justify-between gap-4 px-5 py-4 text-left text-[15px] sm:text-base font-semibold text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4af37] rounded-2xl"
             >
               <span>{item.question}</span>
-              <ChevronDown
+              <svg
                 aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
                 className={`h-5 w-5 shrink-0 text-[#d4af37] transition-transform duration-200 ${
                   isOpen ? 'rotate-180' : 'rotate-0'
                 }`}
-              />
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="m6 9 6 6 6-6" />
+              </svg>
             </button>
 
             <div

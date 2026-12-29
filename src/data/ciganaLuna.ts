@@ -53,15 +53,15 @@ export const PLACEHOLDERS = {
 
 export const TESTIMONIAL_PRINTS: { src: string; alt: string }[] = [
   {
-    src: '/assets/aistudio/9384e579-0dc7-41f5-b24f-e7dfc947d868_7a95119f.png',
+    src: '/assets/opt/depoimento-1.webp',
     alt: 'Depoimento de cliente 1',
   },
   {
-    src: '/assets/aistudio/15794600-4abb-4cbe-914c-ecdd6c18d0b2_5aa68aa2.png',
+    src: '/assets/opt/depoimento-2.webp',
     alt: 'Depoimento de cliente 2',
   },
   {
-    src: '/assets/aistudio/ea9252af-91e9-4291-895d-9c8fcf550b1f_03ec37b3.png',
+    src: '/assets/opt/depoimento-3.webp',
     alt: 'Depoimento de cliente 3',
   },
 ];
@@ -146,7 +146,7 @@ export const PACKAGES: PackageItem[] = [
     title: '4 PERGUNTAS',
     price: 'R$ 19,90',
     buttonLabel: 'QUERO MINHAS RESPOSTAS AGORA',
-    href: 'https://pay.wiapy.com/UOtag9G2MiZ',
+    href: 'https://pay.wiapy.com/yqWM-hgeMkP',
     featured: false,
   },
   {
@@ -157,7 +157,7 @@ export const PACKAGES: PackageItem[] = [
     description:
       'Pra olhar tudo: o amor, essa pessoa, o dinheiro e o seu 2027 inteiro. Sai por menos de R$ 2,50 por pergunta.',
     buttonLabel: 'QUERO MINHAS RESPOSTAS AGORA',
-    href: 'https://pay.wiapy.com/yqWM-hgeMkP',
+    href: 'https://pay.wiapy.com/vnIzuLFYvYC',
     featured: true,
   },
   {
@@ -165,7 +165,7 @@ export const PACKAGES: PackageItem[] = [
     title: '10 PERGUNTAS',
     price: 'R$ 25',
     buttonLabel: 'QUERO MINHAS RESPOSTAS AGORA',
-    href: 'https://pay.wiapy.com/vnIzuLFYvYC',
+    href: 'https://pay.wiapy.com/UOtag9G2MiZ',
     featured: false,
   },
 ];
