@@ -31,15 +31,15 @@ test('preserves all required placeholders verbatim', () => {
 test('packages are in exact requested order with middle card featured', () => {
   assert.equal(PACKAGES.length, 3);
   assert.equal(PACKAGES[0].title, '4 PERGUNTAS');
-  assert.equal(PACKAGES[0].price, 'R$ 19,90');
+  assert.equal(PACKAGES[0].price, 'R$ 19');
   assert.equal(PACKAGES[0].href, 'https://pay.wiapy.com/yqWM-hgeMkP');
   assert.equal(PACKAGES[1].title, '20 PERGUNTAS');
   assert.equal(PACKAGES[1].price, 'R$ 49');
-  assert.equal(PACKAGES[1].href, 'https://pay.wiapy.com/vnIzuLFYvYC');
+  assert.equal(PACKAGES[1].href, 'https://pay.wiapy.com/UOtag9G2MiZ');
   assert.equal(PACKAGES[1].featured, true);
   assert.equal(PACKAGES[2].title, '10 PERGUNTAS');
   assert.equal(PACKAGES[2].price, 'R$ 25');
-  assert.equal(PACKAGES[2].href, 'https://pay.wiapy.com/UOtag9G2MiZ');
+  assert.equal(PACKAGES[2].href, 'https://pay.wiapy.com/vnIzuLFYvYC');
 });
 
 test('all section inventories match prompt specifications', () => {

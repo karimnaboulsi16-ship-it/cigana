@@ -144,7 +144,7 @@ export const PACKAGES: PackageItem[] = [
   {
     id: 'pacote-3',
     title: '4 PERGUNTAS',
-    price: 'R$ 19,90',
+    price: 'R$ 19',
     buttonLabel: 'QUERO MINHAS RESPOSTAS AGORA',
     href: 'https://pay.wiapy.com/yqWM-hgeMkP',
     featured: false,
@@ -157,7 +157,7 @@ export const PACKAGES: PackageItem[] = [
     description:
       'Pra olhar tudo: o amor, essa pessoa, o dinheiro e o seu 2027 inteiro. Sai por menos de R$ 2,50 por pergunta.',
     buttonLabel: 'QUERO MINHAS RESPOSTAS AGORA',
-    href: 'https://pay.wiapy.com/vnIzuLFYvYC',
+    href: 'https://pay.wiapy.com/UOtag9G2MiZ',
     featured: true,
   },
   {
@@ -165,7 +165,7 @@ export const PACKAGES: PackageItem[] = [
     title: '10 PERGUNTAS',
     price: 'R$ 25',
     buttonLabel: 'QUERO MINHAS RESPOSTAS AGORA',
-    href: 'https://pay.wiapy.com/UOtag9G2MiZ',
+    href: 'https://pay.wiapy.com/vnIzuLFYvYC',
     featured: false,
   },
 ];
